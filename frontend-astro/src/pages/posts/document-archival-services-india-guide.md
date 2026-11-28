@@ -43,3 +43,5 @@ Tyrus supports [document archival services](/document-archival-services-india), 
 ## Final thought
 
 Archive scanning should be planned around how people will retrieve records later. A good archive is not just scanned images; it is a searchable, structured, traceable record system.
+
+Not sure which boxes to digitize first? Read [scan or store: offsite storage vs scanning vs scan-on-demand](/posts/scan-or-store-records-offsite-storage-vs-scanning).

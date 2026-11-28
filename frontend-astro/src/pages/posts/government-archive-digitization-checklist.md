@@ -102,3 +102,4 @@ Archive digitization can feel complex, but with a clear checklist and the right 
 departments can protect decades of records while making everyday citizen services faster and more
 transparent.
 
+Archives with maps and building plans need different settings. See the [large format scanning guide for A0, A1 and A2 sheets](/posts/large-format-drawing-map-scanning-guide).

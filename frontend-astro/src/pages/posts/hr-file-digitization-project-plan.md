@@ -43,3 +43,5 @@ Tyrus provides [HR document scanning services in India](/hr-document-scanning-se
 ## Conclusion
 
 An HR digitization project should leave the team with complete employee files, consistent index fields, controlled access and a repeatable process for new documents. Planning the metadata and handover before scanning is what makes the archive useful after the project ends.
+
+Employee files contain personal data. See [what the DPDP Act means for scanned paper records](/posts/dpdp-act-document-scanning-paper-records) before you start.

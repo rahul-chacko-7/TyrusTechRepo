@@ -28,6 +28,10 @@
 - [Project planning and deliverables](https://www.tyrustech.com/project-planning): five-stage workflow, handover outputs, quality checks, and a project readiness checker.
 - [Sample project templates](https://www.tyrustech.com/project-planning): anonymised index, quality-control and RFP-scope templates for planning a scanning project.
 - [OCR vs ICR vs OMR guide](https://www.tyrustech.com/posts/ocr-vs-icr-vs-omr-document-digitization): choosing extraction methods for printed text, handwriting, and marked forms.
+- [DPDP Act and scanned paper records](https://www.tyrustech.com/posts/dpdp-act-document-scanning-paper-records): what the DPDP Act 2023 and Rules 2025 mean for digitized HR, hospital and banking files.
+- [Scan or store records](https://www.tyrustech.com/posts/scan-or-store-records-offsite-storage-vs-scanning): offsite storage vs full scanning vs scan-on-demand, with a decision table.
+- [Large format scanning guide](https://www.tyrustech.com/posts/large-format-drawing-map-scanning-guide): A0–A2 drawings, maps and plans, resolution, formats and indexing.
+- [Document data entry from scanned forms](https://www.tyrustech.com/posts/document-data-entry-from-scanned-forms-india): OCR vs manual keying, double entry and field design.
 - [Government digital record room project plan](https://www.tyrustech.com/posts/government-digital-record-room-project-plan): RFP scope, metadata, searchable PDF, quality control, DMS upload, and handover.
 - [HR file digitization project plan](https://www.tyrustech.com/posts/hr-file-digitization-project-plan): employee-file indexing, confidential scanning, HRMS handover, and quality checks.
 - [Document digitization company comparison](https://www.tyrustech.com/posts/top-document-digitization-services-india): vendor-selection criteria and a source-linked public competitor comparison.

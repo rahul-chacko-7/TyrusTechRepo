@@ -55,3 +55,5 @@ For larger projects, Tyrus can combine onsite scanning with [HR document scannin
 ## Final thought
 
 Onsite HR scanning gives organizations control over confidential employee files while still creating a searchable digital archive. It is often the right model when security and access matter as much as speed.
+
+For the data protection side, read [DPDP Act 2023 and paper records](/posts/dpdp-act-document-scanning-paper-records).

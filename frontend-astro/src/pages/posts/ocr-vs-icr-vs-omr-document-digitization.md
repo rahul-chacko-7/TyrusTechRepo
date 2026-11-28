@@ -49,3 +49,5 @@ See [OCR indexing services](/ocr-indexing-services), [AI document scanning servi
 ## Final takeaway
 
 OCR is generally the starting point for printed archives. ICR is for handwriting and OMR is for marked fields. Many business records need a combination, with quality checks and human review for uncertain results.
+
+Need the values typed into Excel or your software? See [document data entry from scanned forms](/posts/document-data-entry-from-scanned-forms-india).
