@@ -5,7 +5,7 @@ date: 2026-07-19
 updated: 2026-12-15
 category: pricing
 excerpt: Document scanning charges in India typically run ₹1.20 to ₹2.00 per page, depending on volume. See the price tiers, charges by document type, what costs extra and how to compare quotes.
-seoTitle: "Scanning Charges Per Page India 2026: ₹1.20–₹2 + Free Quote"
+seoTitle: "Scanning Charges & Cost Per Page in India: ₹1.20–₹2 (2026)"
 seoDescription: "Scanning charges in India: ₹2/page under 10k pages, ₹1.60 for 10k–50k, ₹1.20 above 50k. See what adds cost, then WhatsApp or email for a written quote."
 ---
 **Professional document scanning charges in India typically run ₹1.20 to ₹2.00 per page.** Small jobs under 10,000 pages cost about ₹2.00 per page, 10,000–50,000 pages about ₹1.60, and projects above 50,000 pages about ₹1.20. OCR, detailed indexing, onsite teams and fragile documents add to the base rate.
