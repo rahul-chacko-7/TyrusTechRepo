@@ -36,7 +36,7 @@ export const hasAddress = Boolean(site.address.streetAddress && site.address.add
 export const whatsappLink = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.whatsappMessage)}`;
 export const mailLink = `mailto:${site.email}?subject=${encodeURIComponent('Document scanning quote request')}`;
 
-/** Indicative per-page pricing, shared by the calculator and price tables. */
+/** Indicative per-page pricing, shared by the price tables. */
 export const pricingTiers = [
   { label: 'Under 10,000 pages', min: 0, max: 9999, pricePerPage: 2.0, baseDays: 5, example: 5000 },
   { label: '10,000 – 50,000 pages', min: 10000, max: 49999, pricePerPage: 1.6, baseDays: 10, example: 25000 },
@@ -50,4 +50,4 @@ export const clients = [
 ] as const;
 
 /** Page volumes from the published case studies (healthcare 4.5M, banking 1.2M, government 800K). */
-export const featuredPages = '6.5 million+';
+export const featuredPages = '6.5 billion+';

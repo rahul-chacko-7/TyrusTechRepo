@@ -12,7 +12,7 @@ Every organization asks the same question before starting a digitization project
 
 > “Roughly how much will this cost?”
 
-Your homepage calculator gives an instant estimate, but it helps decision‑makers if you can explain the
+Every project is quoted after the records are understood, but it helps decision‑makers if you can explain the
 logic in simple language. This article outlines a practical framework you can use during early
 conversations with stakeholders.
 
@@ -60,7 +60,7 @@ this is:
 - **Standard SLA**: Balanced team size and cost
 - **Expedited**: Higher team size, possibly a premium on the per‑page rate
 
-Your online calculator already changes the estimated days when “expedited” is selected. During sales
+Faster delivery usually means a larger team on the project. During planning
 discussions, explain this trade‑off clearly.
 
 ## 5. Use a tiered pricing approach
@@ -97,5 +97,5 @@ Decision‑makers are more comfortable approving digitization when they see a cl
 of only a per‑page rate.
 
 With a structured approach, estimating digitization costs becomes a transparent conversation instead of
-a guessing game — and tools like your online calculator make it even easier for prospects to get started.
+a guessing game. To get a written quote, WhatsApp +91 97420 65852 or email corporatesales@tyrustech.com with your page count and record type.
 

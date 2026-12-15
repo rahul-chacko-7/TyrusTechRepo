@@ -107,11 +107,11 @@ const serviceSchema = {
           Tyrus helps teams in {searchCity} {service.primaryNeed}. Projects can include {service.serviceIntro}, with secure handling, price planning and clear project reporting.
         </p>
         <div class="mt-6 flex flex-wrap gap-3">
-          <a href="/contact" class="rounded-full bg-emerald-400 px-6 py-2 text-sm font-semibold text-emerald-950 shadow-lg shadow-emerald-950/30 hover:bg-white">
-            Get a local quote
+          <a href="https://wa.me/919742065852?text=Hi%20Tyrus%2C%20I%20have%20a%20document%20scanning%20requirement." target="_blank" rel="noopener" class="rounded-full bg-emerald-400 px-6 py-2 text-sm font-semibold text-emerald-950 shadow-lg shadow-emerald-950/30 hover:bg-white">
+            WhatsApp us
           </a>
-          <a href="/#cost-calculator" class="rounded-full border border-emerald-200/70 px-6 py-2 text-sm font-semibold text-emerald-50 hover:bg-emerald-700/70">
-            Estimate pages
+          <a href="mailto:corporatesales@tyrustech.com?subject=Document%20scanning%20requirement" class="rounded-full border border-emerald-200/70 px-6 py-2 text-sm font-semibold text-emerald-50 hover:bg-emerald-700/70">
+            Email us
           </a>
         </div>
       </div>
@@ -262,7 +262,7 @@ const serviceSchema = {
         </p>
         <a href={`/locations/${location.slug}`} class="mt-5 inline-block text-sm font-semibold text-emerald-700 underline">All services in {searchCity}</a>
       </div>
-      <LeadForm formId={`lead-${location.slug}-${service.slug}`} heading={`Free quote in ${searchCity}`} context={`${service.label} in ${searchCity}`} />
+      <LeadForm formId={`lead-${location.slug}-${service.slug}`} heading={`Send your ${searchCity} requirement`} context={`${service.label} in ${searchCity}`} />
     </div>
   </section>
 </DefaultLayout>

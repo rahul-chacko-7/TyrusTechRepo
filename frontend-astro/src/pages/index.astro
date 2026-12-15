@@ -1,14 +1,15 @@
 ---
 import DefaultLayout from '../layouts/DefaultLayout.astro';
 import TrustBar from '../components/TrustBar.astro';
-import { clients } from '../data/site';
+import { clients, whatsappLink, mailLink } from '../data/site';
+import LeadForm from '../components/LeadForm.astro';
 import { locationPages } from '../data/locationPages';
 const pageTitle = 'Tyrus Technologies | Document Scanning & Digitization India';
 const pageDescription = 'Bulk and onsite document scanning, OCR indexing and DMS-ready archives for hospitals, banks, HR and government. Since 2009. Get a per-page estimate.';
 const homeFaqs: [string, string][] = [
   ['What does paper-to-digital conversion mean?', 'We scan your paper files and convert them into digital files. These digital files are searchable and easier to store.'],
   ['Is my data safe?', 'Yes. We use controlled access, NDA-backed staff, and secure handling. We also keep logs for document movement and access.'],
-  ['How long does it take?', 'It depends on your pages and timeline. You can see an estimate in the calculator. For exact timing, we review your files and send a final quote.'],
+  ['How long does it take?', 'It depends on your page count, document condition and deadline. Share your requirement on WhatsApp or email and we confirm the timeline with a written quote.'],
   ['Can we search our files after conversion?', 'Yes. We create searchable digital files with indexes.'],
   ['Can Tyrus scan documents onsite at our office?', 'Yes. Tyrus can deploy scanners, operators and supervisors at your location when records are confidential or cannot leave your premises.'],
   ['What output formats can we get after scanning?', 'Outputs can include searchable PDFs, PDF/A, TIFF or image files, metadata index sheets, structured folders and DMS-ready import packages.'],
@@ -142,16 +143,18 @@ const certificationBadges = [
 
       <div class="flex flex-wrap justify-center gap-3 md:justify-start">
         <a
-          href="#cost-calculator"
+          href={whatsappLink}
+          target="_blank"
+          rel="noopener"
           class="rounded-full bg-emerald-400 px-6 py-2 text-sm font-semibold text-emerald-950 shadow-lg shadow-emerald-900/40 transition hover:bg-white"
         >
-          Get project estimate
+          WhatsApp us
         </a>
         <a
-          href="/contact"
+          href={mailLink}
           class="rounded-full border border-emerald-200/70 px-6 py-2 text-sm font-semibold text-emerald-50 hover:bg-emerald-700/60"
         >
-          Talk to an expert
+          Email corporate sales
         </a>
       </div>
 
@@ -587,199 +590,15 @@ const certificationBadges = [
   </div>
 </section>
 
-<section
-  id="cost-calculator"
-  class="border-b border-slate-800 bg-gradient-to-b from-slate-950 via-slate-950 to-slate-900"
->
-  <div class="mx-auto max-w-6xl px-4 py-16">
-    <div class="mb-8 max-w-2xl space-y-3">
-      <h2 class="text-2xl font-semibold text-slate-50">Enter number of pages to see your price.</h2>
-      <p class="text-sm text-slate-300">
-        Fill the form and we show a rough estimate.
-        For exact price, we confirm after review.
-      </p>
-    </div>
-
-    <div class="grid gap-8 lg:grid-cols-[minmax(0,1.2fr),minmax(0,1fr)]">
-      <div class="rounded-2xl bg-slate-950/80 p-6 ring-1 ring-slate-800">
-        <form
-          id="calculator-form"
-          class="space-y-4 text-sm"
-        >
-          <div class="grid gap-4 md:grid-cols-2">
-            <div>
-              <label for="pages" class="mb-1 block text-xs font-medium text-slate-300">
-                Number of pages
-              </label>
-              <input
-                id="pages"
-                name="pages"
-                type="number"
-                min="1"
-                required
-                class="block w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-50 outline-none ring-emerald-500/40 placeholder:text-slate-500 focus:border-emerald-400 focus:ring-2"
-                placeholder="e.g. 25,000"
-              />
-            </div>
-            <div>
-              <label for="document_type" class="mb-1 block text-xs font-medium text-slate-300">
-                Type of files
-              </label>
-              <select
-                id="document_type"
-                name="document_type"
-                class="block w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-50 outline-none ring-emerald-500/40 focus:border-emerald-400 focus:ring-2"
-              >
-                <option value="mixed">Mixed office files</option>
-                <option value="medical">Medical records</option>
-                <option value="legal">Legal files</option>
-                <option value="banking">Banking & KYC</option>
-                <option value="government">Government archives</option>
-              </select>
-            </div>
-            <div>
-              <label for="timeline" class="mb-1 block text-xs font-medium text-slate-300">
-                Timeline
-              </label>
-              <select
-                id="timeline"
-                name="timeline"
-                class="block w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-50 outline-none ring-emerald-500/40 focus:border-emerald-400 focus:ring-2"
-              >
-                <option value="flexible">Flexible</option>
-                <option value="standard">Standard (SLA-based)</option>
-                <option value="expedited">Expedited</option>
-              </select>
-            </div>
-            <div>
-              <label for="location" class="mb-1 block text-xs font-medium text-slate-300">
-                City
-              </label>
-              <input
-                id="location"
-                name="location"
-                type="text"
-                class="block w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-50 outline-none ring-emerald-500/40 placeholder:text-slate-500 focus:border-emerald-400 focus:ring-2"
-                placeholder="e.g. Mumbai, Delhi, Bengaluru"
-              />
-            </div>
-          </div>
-          <p id="calculator-error" class="text-xs text-rose-400"></p>
-          <button
-            type="submit"
-            class="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-5 py-2 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/30 transition hover:bg-emerald-400"
-          >
-            Calculate cost
-          </button>
-          <p id="calculator-result" class="mt-3 text-xs text-emerald-200"></p>
-          <p class="text-xs text-slate-500">
-            This is a rough estimate.
-            We will confirm the exact price.
-          </p>
-        </form>
-      </div>
-
-      <div
-        id="lead-form-card"
-        class="hidden rounded-2xl bg-slate-950/80 p-6 ring-1 ring-emerald-500/40"
-      >
-        <h3 class="text-sm font-semibold text-slate-50">Request a quote</h3>
-        <p class="mt-1 text-xs text-slate-300">
-          Send your details. Our team will send your quote.
-        </p>
-
-        <form
-          id="lead-form"
-          class="mt-4 space-y-3 text-sm"
-        >
-          <div class="grid gap-3 md:grid-cols-2">
-            <div>
-              <label for="name" class="mb-1 block text-xs font-medium text-slate-300">Name</label>
-              <input
-                id="name"
-                name="name"
-                required
-                class="block w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-50 outline-none ring-emerald-500/40 placeholder:text-slate-500 focus:border-emerald-400 focus:ring-2"
-                placeholder="Your full name"
-              />
-            </div>
-            <div>
-              <label for="company" class="mb-1 block text-xs font-medium text-slate-300">
-                Organization / Company
-              </label>
-              <input
-                id="company"
-                name="company"
-                class="block w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-50 outline-none ring-emerald-500/40 placeholder:text-slate-500 focus:border-emerald-400 focus:ring-2"
-                placeholder="Hospital, bank, firm, etc."
-              />
-            </div>
-            <div>
-              <label for="email" class="mb-1 block text-xs font-medium text-slate-300">Work email</label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                required
-                class="block w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-50 outline-none ring-emerald-500/40 placeholder:text-slate-500 focus:border-emerald-400 focus:ring-2"
-                placeholder="you@company.com"
-              />
-            </div>
-            <div>
-              <label for="phone" class="mb-1 block text-xs font-medium text-slate-300">Phone</label>
-              <input
-                id="phone"
-                name="phone"
-                type="tel"
-                required
-                autocomplete="tel"
-                class="block w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-50 outline-none ring-emerald-500/40 placeholder:text-slate-500 focus:border-emerald-400 focus:ring-2"
-                placeholder="+91 ..."
-              />
-            </div>
-            <div>
-              <label for="city" class="mb-1 block text-xs font-medium text-slate-300">City</label>
-              <input
-                id="city"
-                name="city"
-                class="block w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-50 outline-none ring-emerald-500/40 placeholder:text-slate-500 focus:border-emerald-400 focus:ring-2"
-                placeholder="Project location"
-              />
-            </div>
-            <div>
-              <label for="lead-pages" class="mb-1 block text-xs font-medium text-slate-300">
-                Pages (auto-filled)
-              </label>
-              <input
-                id="lead-pages"
-                name="pages"
-                readonly
-                class="block w-full cursor-not-allowed rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-400"
-              />
-            </div>
-            <div>
-              <label for="lead-estimated-price" class="mb-1 block text-xs font-medium text-slate-300">
-                Estimated price (₹)
-              </label>
-              <input
-                id="lead-estimated-price"
-                name="estimated_price"
-                readonly
-                class="block w-full cursor-not-allowed rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-400"
-              />
-            </div>
-          </div>
-          <p id="lead-error" class="text-xs text-rose-400"></p>
-          <p id="lead-success" class="text-xs text-emerald-300"></p>
-          <button
-            type="submit"
-            class="mt-1 inline-flex items-center gap-2 rounded-full bg-emerald-500 px-5 py-2 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/30 transition hover:bg-emerald-400"
-          >
-            Send details
-          </button>
-        </form>
-      </div>
-    </div>
+<section id="contact" class="border-b border-slate-800 bg-gradient-to-b from-slate-950 via-slate-950 to-slate-900">
+  <div class="mx-auto max-w-3xl px-4 py-16">
+    <LeadForm
+      formId="home-contact"
+      theme="dark"
+      heading="Send your requirement on WhatsApp or email"
+      subheading="Every project is different, so we quote after understanding your records. Share the details below and our corporate sales team will reply with a written quote."
+      context="Homepage"
+    />
   </div>
 </section>
 
@@ -1011,21 +830,23 @@ const certificationBadges = [
             Ready to convert your paper files?
           </h2>
           <p class="mt-2 text-sm text-slate-700">
-            Get a free estimate or talk to our team. We will guide you step-by-step.
+            WhatsApp or email your requirement. Our corporate sales team will guide you step-by-step.
           </p>
         </div>
         <div class="flex flex-wrap gap-3">
           <a
-            href="#cost-calculator"
+            href={whatsappLink}
+            target="_blank"
+            rel="noopener"
             class="rounded-full bg-emerald-600 px-6 py-2 text-sm font-semibold text-white shadow-md shadow-emerald-500/40 hover:bg-emerald-700"
           >
-            Get estimate
+            WhatsApp us
           </a>
           <a
-            href="/contact"
+            href={mailLink}
             class="rounded-full border border-emerald-300 px-6 py-2 text-sm font-semibold text-emerald-700 hover:bg-emerald-50"
           >
-            Talk to an expert
+            Email corporate sales
           </a>
         </div>
       </div>
@@ -1033,139 +854,6 @@ const certificationBadges = [
   </div>
 </section>
 
-<script is:inline type="module">
-  // Leads are saved server-side by /api/proposal (no database key in the browser).
-
-  const calcForm = document.getElementById('calculator-form');
-  const calcError = document.getElementById('calculator-error');
-  const calcResult = document.getElementById('calculator-result');
-  const leadCard = document.getElementById('lead-form-card');
-  const estField = document.getElementById('lead-estimated-price');
-  const pagesField = document.getElementById('lead-pages');
-  let lastCalculatorSnapshot = {
-    pages: 0,
-    documentType: '',
-    timeline: '',
-    location: ''
-  };
-
-  function calculateCost(pages, timeline) {
-    let pricePerPage, tier;
-    if (pages < 10000) { pricePerPage = 2.0; tier = '<10k'; }
-    else if (pages < 50000) { pricePerPage = 1.6; tier = '10k–50k'; }
-    else { pricePerPage = 1.2; tier = '50k+'; }
-
-    let days = pages <= 10000 ? 5 : pages <= 50000 ? 10 : 15;
-    let label = 'Standard';
-    if (timeline === 'expedited') {
-      days = Math.max(3, Math.round(days * 0.7));
-      label = 'Expedited';
-    } else if (timeline === 'flexible') {
-      days = Math.round(days * 1.2);
-      label = 'Flexible';
-    }
-
-    return { estimatedPrice: pages * pricePerPage, days, pricePerPage, tier, label };
-  }
-
-  if (calcForm) {
-    calcForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const formData = new FormData(calcForm);
-      const pages = Number(formData.get('pages') || 0);
-      const documentType = String(formData.get('document_type') || '');
-      const timeline = String(formData.get('timeline') || '');
-      const location = String(formData.get('location') || '');
-
-      if (calcError) calcError.textContent = '';
-      if (!pages || pages < 1) {
-        if (calcError) calcError.textContent = 'Please enter a valid number of pages.';
-        return;
-      }
-
-      const { estimatedPrice, days } = calculateCost(pages, timeline);
-
-      if (calcResult) {
-        calcResult.textContent =
-          `Estimated Cost: ₹${estimatedPrice.toLocaleString('en-IN', {
-            maximumFractionDigits: 0
-          })} · Estimated Completion: ${days} days`;
-      }
-
-      try { window.gtag?.('event', 'calculator_estimate', { pages, value: Math.round(estimatedPrice), currency: 'INR', timeline }); } catch {}
-      if (leadCard) {
-        leadCard.classList.remove('hidden');
-        leadCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-      if (estField) estField.value = String(estimatedPrice);
-      if (pagesField) pagesField.value = String(pages);
-      lastCalculatorSnapshot = { pages, documentType, timeline, location };
-    });
-  }
-
-  const leadForm = document.getElementById('lead-form');
-  const leadError = document.getElementById('lead-error');
-  const leadSuccess = document.getElementById('lead-success');
-
-  if (leadForm) {
-    leadForm.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      const formData = new FormData(leadForm);
-      const payload = Object.fromEntries(formData.entries());
-      const submitButton = leadForm.querySelector('button[type="submit"]');
-
-      if (leadError) leadError.textContent = '';
-      if (leadSuccess) leadSuccess.textContent = '';
-
-      try {
-        if (submitButton) {
-          submitButton.setAttribute('disabled', 'disabled');
-          submitButton.textContent = 'Sending request...';
-        }
-
-        const contextMessage = `Requirement from calculator: ${lastCalculatorSnapshot.documentType || 'mixed'} files, timeline ${lastCalculatorSnapshot.timeline || 'standard'}, location ${lastCalculatorSnapshot.location || 'not provided'}.`;
-        const proposalResponse = await fetch('/api/proposal', {
-          method: 'POST',
-          headers: {
-            'content-type': 'application/json'
-          },
-          body: JSON.stringify({
-            name: payload.name,
-            company: payload.company,
-            email: payload.email,
-            phone: payload.phone,
-            city: payload.city,
-            pages: Number(payload.pages || 0) || 0,
-            message: contextMessage,
-            source: { page: window.location.pathname, formId: 'home-calculator-lead' },
-            attribution: window.tyrus?.getAttribution?.() || {}
-          })
-        });
-
-        if (!proposalResponse.ok) {
-          throw new Error('proposal_failed');
-        }
-
-
-        window.tyrus?.trackLead?.('home-calculator-lead', { pages: Number(payload.pages || 0) || 0, value: Number(payload.estimated_price || 0) || 0 });
-        leadForm.reset();
-        if (leadSuccess) {
-          leadSuccess.textContent = 'Thanks. Your request has been sent to the Tyrus sales team. We will reply with a written quote within one working day.';
-        }
-      } catch {
-        if (leadError) {
-          leadError.textContent =
-            'Unable to send the request right now. Please WhatsApp us or email corporatesales@tyrustech.com.';
-        }
-      } finally {
-        if (submitButton) {
-          submitButton.removeAttribute('disabled');
-          submitButton.textContent = 'Send details';
-        }
-      }
-    });
-  }
-</script>
 
 </DefaultLayout>
  

@@ -6,7 +6,7 @@ updated: 2026-12-15
 category: pricing
 excerpt: Document scanning charges in India typically run ₹1.20 to ₹2.00 per page, depending on volume. See the price tiers, charges by document type, what costs extra and how to compare quotes.
 seoTitle: "Scanning Charges Per Page India 2026: ₹1.20–₹2 + Free Quote"
-seoDescription: "Scanning charges in India: ₹2/page under 10k pages, ₹1.60 for 10k–50k, ₹1.20 above 50k. See what adds cost and get a free estimate in 2 minutes."
+seoDescription: "Scanning charges in India: ₹2/page under 10k pages, ₹1.60 for 10k–50k, ₹1.20 above 50k. See what adds cost, then WhatsApp or email for a written quote."
 ---
 **Professional document scanning charges in India typically run ₹1.20 to ₹2.00 per page.** Small jobs under 10,000 pages cost about ₹2.00 per page, 10,000–50,000 pages about ₹1.60, and projects above 50,000 pages about ₹1.20. OCR, detailed indexing, onsite teams and fragile documents add to the base rate.
 
@@ -18,7 +18,7 @@ seoDescription: "Scanning charges in India: ₹2/page under 10k pages, ₹1.60 f
 | 10,000 – 50,000 pages | ₹1.60 | 25,000 pages ≈ ₹40,000 | About 10 working days |
 | Over 50,000 pages | ₹1.20 | 1,00,000 pages ≈ ₹1,20,000 | About 15 working days |
 
-These are Tyrus base rates for loose A4 or legal-size paper, excluding GST. Use the [instant cost calculator](/#cost-calculator) to see your own estimate, or [send your page count](#quote) for a written quote.
+These are Tyrus base rates for loose A4 or legal-size paper, excluding GST. WhatsApp or [email corporate sales](mailto:corporatesales@tyrustech.com?subject=Document%20scanning%20requirement) for a written quote on your own records, or [send your page count](#quote) for a written quote.
 
 ## What the base rate includes
 
@@ -148,7 +148,7 @@ Share these details:
 - Output format
 - Timeline
 
-For a quote, send the approximate page count, document type, location and output requirement through the [cost calculator](/#cost-calculator). You can also read [how to estimate document digitization costs](/posts/how-to-estimate-digitization-costs), compare [document scanning services in India](/document-scanning-services-india), or start with [document digitization services in India](/document-digitization-services).
+For a quote, send the approximate page count, document type, location and output requirement on [WhatsApp](https://wa.me/919742065852?text=Hi%20Tyrus%2C%20I%20have%20a%20document%20scanning%20requirement.) or by [email](mailto:corporatesales@tyrustech.com?subject=Document%20scanning%20requirement). You can also read [how to estimate document digitization costs](/posts/how-to-estimate-digitization-costs), compare [document scanning services in India](/document-scanning-services-india), or start with [document digitization services in India](/document-digitization-services).
 
 ## Frequently asked questions
 

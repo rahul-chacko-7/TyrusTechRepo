@@ -3,7 +3,7 @@ import DefaultLayout from '../layouts/DefaultLayout.astro';
 import LeadForm from '../components/LeadForm.astro';
 
 const pageTitle = 'Document Scanning Project Plan & Deliverables | Tyrus';
-const pageDescription = 'Plan a document scanning project: workflow, quality checks, searchable output, metadata indexes and secure handover, with a readiness checker.';
+const pageDescription = 'Plan a document scanning project: workflow, quality checks, searchable output, metadata indexes and secure handover, plus free index and QC templates.';
 const pageSchemas = [
   {
     '@context': 'https://schema.org',
@@ -43,7 +43,7 @@ const pageSchemas = [
         Tyrus plans the record type, scanning model, index fields, quality checks and final handover before production starts. This helps your team compare scope, cost and output clearly.
       </p>
       <div class="mt-7 flex flex-wrap gap-3">
-        <a href="#readiness-check" class="rounded-full bg-emerald-400 px-6 py-2 text-sm font-semibold text-emerald-950 hover:bg-white">Check your project</a>
+        <a href="https://wa.me/919742065852?text=Hi%20Tyrus%2C%20I%20have%20a%20document%20scanning%20requirement." target="_blank" rel="noopener" class="rounded-full bg-emerald-400 px-6 py-2 text-sm font-semibold text-emerald-950 hover:bg-white">WhatsApp your requirement</a>
         <a href="/contact" class="rounded-full border border-emerald-200/70 px-6 py-2 text-sm font-semibold text-emerald-50 hover:bg-emerald-700/70">Request a project review</a>
       </div>
     </div>
@@ -131,40 +131,6 @@ const pageSchemas = [
     </div>
   </section>
 
-  <section id="readiness-check" class="border-b border-slate-200 bg-white">
-    <div class="mx-auto grid max-w-6xl gap-8 px-4 py-14 lg:grid-cols-[0.9fr,1.1fr]">
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700">Project readiness check</p>
-        <h2 class="mt-2 text-2xl font-semibold text-slate-900">Find the right starting model</h2>
-        <p class="mt-3 text-sm leading-7 text-slate-700">Answer three questions. You will get a simple starting recommendation, not a final price.</p>
-      </div>
-      <form id="readiness-form" class="rounded-3xl bg-slate-50 p-6 ring-1 ring-slate-200">
-        <label class="block text-sm font-semibold text-slate-900" for="record-type">What are you scanning?</label>
-        <select id="record-type" class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900">
-          <option value="general">Office or archive records</option>
-          <option value="hr">HR and employee files</option>
-          <option value="medical">Medical records</option>
-          <option value="banking">KYC, loan or finance files</option>
-          <option value="government">Government records and registers</option>
-        </select>
-        <label class="mt-5 block text-sm font-semibold text-slate-900" for="location-model">Can the files leave your premises?</label>
-        <select id="location-model" class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900">
-          <option value="offsite">Yes, offsite processing is possible</option>
-          <option value="onsite">No, scanning must happen onsite</option>
-          <option value="both">We need both options assessed</option>
-        </select>
-        <label class="mt-5 block text-sm font-semibold text-slate-900" for="search-model">What should the final files do?</label>
-        <select id="search-model" class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900">
-          <option value="search">Be searchable with OCR</option>
-          <option value="index">Be organised with metadata indexes</option>
-          <option value="system">Be prepared for DMS, EMR, ERP or cloud upload</option>
-        </select>
-        <button type="submit" class="mt-6 rounded-full bg-emerald-600 px-5 py-2 text-sm font-semibold text-white hover:bg-emerald-700">Show recommendation</button>
-        <p id="readiness-result" class="mt-5 rounded-xl bg-white p-4 text-sm leading-7 text-slate-700 ring-1 ring-slate-200" aria-live="polite">Your recommendation will appear here.</p>
-      </form>
-    </div>
-  </section>
-
   <section class="bg-slate-50">
     <div class="mx-auto max-w-6xl px-4 py-14">
       <div class="rounded-3xl bg-emerald-950 p-8 text-white">
@@ -184,18 +150,4 @@ const pageSchemas = [
     </div>
   </section>
 
-  <script>
-    const form = document.getElementById('readiness-form');
-    const result = document.getElementById('readiness-result');
-    form?.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const recordType = document.getElementById('record-type')?.value;
-      const locationModel = document.getElementById('location-model')?.value;
-      const searchModel = document.getElementById('search-model')?.value;
-      const recordLabel = recordType === 'hr' ? 'employee-file indexing' : recordType === 'medical' ? 'patient or MRD indexing' : recordType === 'banking' ? 'customer, account or loan indexing' : recordType === 'government' ? 'department, year or file-series indexing' : 'department or file-number indexing';
-      const locationLabel = locationModel === 'onsite' ? 'onsite scanning with controlled access' : locationModel === 'both' ? 'an onsite/offsite comparison' : 'offsite scanning with tracked handover';
-      const outputLabel = searchModel === 'system' ? 'structured folders and a DMS/EMR/ERP-ready metadata package' : searchModel === 'index' ? 'searchable files with a verified metadata index' : 'OCR-processed searchable PDF files';
-      if (result) result.textContent = `Recommended starting model: ${locationLabel}, ${recordLabel}, and ${outputLabel}. Share page volume and timeline with Tyrus for a project-specific scope and quote.`;
-    });
-  </script>
 </DefaultLayout>

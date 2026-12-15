@@ -45,7 +45,7 @@ const hd = {
   industries: 'Industries and records covered',
   faq: 'Frequently asked questions',
   price: 'Indicative price per page',
-  form: 'Get a per-page quote within 24 hours',
+  form: 'Send your requirement on WhatsApp or email',
   ...headings
 };
 const inr = (n: number) => n.toLocaleString('en-IN', { maximumFractionDigits: 2 });
@@ -383,7 +383,6 @@ const pageSchemas = [
           <li>✓ Onsite or offsite options across India</li>
           <li>✓ NDA-backed staff and secure handover</li>
         </ul>
-        <a href="/#cost-calculator" class="mt-5 inline-block text-sm font-semibold text-emerald-700 underline">Or try the instant cost calculator</a>
       </div>
       <LeadForm formId={formId} heading={hd.form} context={`Service page: ${serviceType}`} />
     </div>
