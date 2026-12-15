@@ -89,9 +89,9 @@ Relevant services include:
 
 - [Document digitization services in India](/document-digitization-services)
 - [Document scanning services in India](/document-scanning-services-india)
-- [Document scanning and indexing services](/document-scanning-indexing-services-india)
+- [Document scanning and indexing services](/ocr-indexing-services)
 - [OCR indexing services](/ocr-indexing-services)
-- [Digital archive services](/services/digital-archives)
+- [Digital archive services](/document-archival-services-india)
 - [Bulk document scanning services](/bulk-document-scanning-services)
 
 ## Final thought

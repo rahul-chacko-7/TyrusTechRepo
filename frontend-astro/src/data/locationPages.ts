@@ -192,3 +192,30 @@ export const serviceLocationPages = priorityLocationSlugs.flatMap((locationSlug)
     service
   }));
 });
+
+/** City x service pages that stay indexable (they earn Search Console clicks). */
+export const indexableServiceLocations = new Set([
+  'bangalore/document-scanning-services',
+  'delhi-ncr/document-scanning-services',
+  'mumbai/document-scanning-services',
+  'chennai/onsite-document-scanning',
+  'chennai/pdf-scanning-services',
+  'chennai/bulk-document-scanning'
+]);
+
+/** National page that owns each city service when the city page is noindex. */
+export const nationalServicePage: Record<string, string> = {
+  'document-scanning-services': '/document-scanning-services-india',
+  'document-digitization-company': '/document-digitization-services',
+  'bulk-document-scanning': '/bulk-document-scanning-services',
+  'onsite-document-scanning': '/onsite-document-scanning-services',
+  'ocr-indexing-services': '/ocr-indexing-services',
+  'pdf-scanning-services': '/pdf-scanning-services-india',
+  'hr-document-scanning': '/hr-document-scanning-services-india'
+};
+
+/** Where a city hub should link for a service: the city page if indexable, else the national page. */
+export const cityServiceHref = (citySlug: string, serviceSlug: string) =>
+  indexableServiceLocations.has(`${citySlug}/${serviceSlug}`)
+    ? `/locations/${citySlug}/${serviceSlug}`
+    : nationalServicePage[serviceSlug] ?? `/locations/${citySlug}/${serviceSlug}`;

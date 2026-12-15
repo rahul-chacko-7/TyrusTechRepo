@@ -40,7 +40,7 @@ A practical workflow includes:
 - Exception reporting
 - Secure digital handover
 
-Tyrus supports [AI document scanning services](/ai-document-scanning-services-india), [OCR indexing services](/ocr-indexing-services), [invoice scanning services](/invoice-scanning-services-india) and [document scanning and indexing services](/document-scanning-indexing-services-india) for teams that need searchable, structured records.
+Tyrus supports [AI document scanning services](/ai-document-scanning-services-india), [OCR indexing services](/ocr-indexing-services), [invoice scanning services](/invoice-scanning-services-india) and [document scanning and indexing services](/ocr-indexing-services) for teams that need searchable, structured records.
 
 ## Final thought
 

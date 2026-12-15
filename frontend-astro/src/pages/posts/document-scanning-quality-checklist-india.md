@@ -37,7 +37,7 @@ Open a sample of searchable PDFs and test names, dates, reference numbers and ot
 
 For low-confidence text, handwriting, stamps and damaged pages, use an exception queue or manual review. Do not promise that OCR will read every document equally well without testing a representative sample first.
 
-Read the [OCR indexing services guide](/ocr-indexing-services) and compare it with [document scanning and indexing services](/document-scanning-indexing-services-india) before finalising the output specification.
+Read the [OCR indexing services guide](/ocr-indexing-services) and compare it with [document scanning and indexing services](/ocr-indexing-services) before finalising the output specification.
 
 ## 4. Validate metadata and indexing
 

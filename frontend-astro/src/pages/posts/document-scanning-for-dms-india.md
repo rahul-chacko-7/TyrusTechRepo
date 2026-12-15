@@ -37,7 +37,7 @@ Common mistakes include:
 - No sample import test
 - No plan for duplicate or unclear files
 
-Tyrus supports [document management system output](/document-management-system-india), [document scanning and indexing](/document-scanning-indexing-services-india), [OCR indexing](/ocr-indexing-services) and [document archival services](/document-archival-services-india).
+Tyrus supports [document management system output](/document-management-system-india), [document scanning and indexing](/ocr-indexing-services), [OCR indexing](/ocr-indexing-services) and [document archival services](/document-archival-services-india).
 
 ## Final thought
 

@@ -52,12 +52,12 @@
     },
     {
       "source": "/document-scanning-indexing-services",
-      "destination": "/document-scanning-indexing-services-india",
+      "destination": "/ocr-indexing-services",
       "permanent": true
     },
     {
       "source": "/document-scanning-indexing-services/",
-      "destination": "/document-scanning-indexing-services-india",
+      "destination": "/ocr-indexing-services",
       "permanent": true
     },
     {
@@ -322,12 +322,12 @@
     },
     {
       "source": "/tag/cloud-document-management-system-india",
-      "destination": "/services/digital-archives",
+      "destination": "/document-archival-services-india",
       "permanent": true
     },
     {
       "source": "/tag/cloud-document-management-system-india/",
-      "destination": "/services/digital-archives",
+      "destination": "/document-archival-services-india",
       "permanent": true
     },
     {
@@ -468,6 +468,76 @@
     {
       "source": "/cgi-sys/suspendedpage.cgi",
       "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/document-scanning-indexing-services-india",
+      "destination": "/ocr-indexing-services",
+      "permanent": true
+    },
+    {
+      "source": "/document-scanning-indexing-services-india/",
+      "destination": "/ocr-indexing-services",
+      "permanent": true
+    },
+    {
+      "source": "/services/data-capture-ocr",
+      "destination": "/ocr-indexing-services",
+      "permanent": true
+    },
+    {
+      "source": "/services/data-capture-ocr/",
+      "destination": "/ocr-indexing-services",
+      "permanent": true
+    },
+    {
+      "source": "/services/digital-archives",
+      "destination": "/document-archival-services-india",
+      "permanent": true
+    },
+    {
+      "source": "/services/digital-archives/",
+      "destination": "/document-archival-services-india",
+      "permanent": true
+    },
+    {
+      "source": "/industries/healthcare",
+      "destination": "/medical-records-scanning-services",
+      "permanent": true
+    },
+    {
+      "source": "/industries/healthcare/",
+      "destination": "/medical-records-scanning-services",
+      "permanent": true
+    },
+    {
+      "source": "/industries/government",
+      "destination": "/government-record-digitization-services",
+      "permanent": true
+    },
+    {
+      "source": "/industries/government/",
+      "destination": "/government-record-digitization-services",
+      "permanent": true
+    },
+    {
+      "source": "/industries/legal",
+      "destination": "/legal-document-scanning-services",
+      "permanent": true
+    },
+    {
+      "source": "/industries/legal/",
+      "destination": "/legal-document-scanning-services",
+      "permanent": true
+    },
+    {
+      "source": "/industries/banking-finance",
+      "destination": "/banking-document-scanning-services",
+      "permanent": true
+    },
+    {
+      "source": "/industries/banking-finance/",
+      "destination": "/banking-document-scanning-services",
       "permanent": true
     }
   ]

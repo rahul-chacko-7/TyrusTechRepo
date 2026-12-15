@@ -38,7 +38,7 @@ Archive digitization often covers:
 - Old office records
 - Bound registers and fragile documents
 
-Tyrus supports [document archival services](/document-archival-services-india), [digital archive services](/services/digital-archives), [bulk document scanning](/bulk-document-scanning-services) and [book or fragile document scanning](/book-bound-fragile-document-scanning).
+Tyrus supports [document archival services](/document-archival-services-india), [digital archive services](/document-archival-services-india), [bulk document scanning](/bulk-document-scanning-services) and [book or fragile document scanning](/book-bound-fragile-document-scanning).
 
 ## Final thought
 

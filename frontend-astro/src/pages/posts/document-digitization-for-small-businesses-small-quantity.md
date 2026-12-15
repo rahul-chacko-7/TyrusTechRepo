@@ -99,7 +99,7 @@ Useful pages:
 
 - [Document digitization services](/document-digitization-services)
 - [Document scanning services in India](/document-scanning-services-india)
-- [Document scanning and indexing services](/document-scanning-indexing-services-india)
+- [Document scanning and indexing services](/ocr-indexing-services)
 - [OCR indexing services](/ocr-indexing-services)
 
 ## Final thought

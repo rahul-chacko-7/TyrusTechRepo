@@ -1,4 +1,5 @@
 ---
+import { relatedGuides } from '../data/relatedGuides';
 import DefaultLayout from '../layouts/DefaultLayout.astro';
 import LeadForm from './LeadForm.astro';
 import TrustBar from './TrustBar.astro';
@@ -26,6 +27,13 @@ const {
   showPriceTable = false,
   noindex = false
 } = Astro.props;
+// Merge page links with supporting blog guides: no self-links, no duplicates.
+const seenHrefs = new Set<string>([canonical]);
+const relatedItems = [...relatedLinks, ...(relatedGuides[canonical] ?? [])].filter(([, href]) => {
+  if (seenHrefs.has(href)) return false;
+  seenHrefs.add(href);
+  return true;
+});
 
 const hd = {
   handles: 'What Tyrus handles',
@@ -208,7 +216,7 @@ const pageSchemas = [
     </div>
   </section>
 
-  {(trustItems.length || costFactors.length || relatedLinks.length) && (
+  {(trustItems.length || costFactors.length || relatedItems.length) && (
     <section class="border-b border-slate-200 bg-white">
       <div class="mx-auto grid max-w-6xl gap-6 px-4 py-14 lg:grid-cols-3">
         {trustItems.length > 0 && (
@@ -235,12 +243,12 @@ const pageSchemas = [
           </div>
         )}
 
-        {relatedLinks.length > 0 && (
+        {relatedItems.length > 0 && (
           <div>
             <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-600">Next pages</p>
             <h2 class="mt-2 text-xl font-semibold text-slate-900">{hd.related}</h2>
             <div class="mt-5 space-y-3">
-              {relatedLinks.map(([label, href, text]) => (
+              {relatedItems.map(([label, href, text]) => (
                 <a href={href} class="block rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-200 transition hover:ring-emerald-300">
                   <span class="text-sm font-semibold text-slate-900">{label}</span>
                   <span class="mt-1 block text-xs leading-5 text-slate-600">{text}</span>

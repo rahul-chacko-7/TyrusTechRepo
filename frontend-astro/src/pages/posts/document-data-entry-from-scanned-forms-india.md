@@ -112,4 +112,4 @@ Yes. Share your import template and we will match column names and formats so th
 
 ## Plan your data capture project
 
-Send sample pages and your field list, and Tyrus will suggest the right mix of OCR and keying with a written quote. See [OCR and indexing services](/ocr-indexing-services) and [data capture](/services/data-capture-ocr).
+Send sample pages and your field list, and Tyrus will suggest the right mix of OCR and keying with a written quote. See [OCR and indexing services](/ocr-indexing-services) and [data capture](/ocr-indexing-services).

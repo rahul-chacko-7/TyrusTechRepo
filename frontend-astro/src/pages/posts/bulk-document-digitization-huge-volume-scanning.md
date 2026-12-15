@@ -136,7 +136,7 @@ Useful pages:
 
 - [Bulk document scanning services](/bulk-document-scanning-services)
 - [Document scanning services in India](/document-scanning-services-india)
-- [Document scanning and indexing services](/document-scanning-indexing-services-india)
+- [Document scanning and indexing services](/ocr-indexing-services)
 - [Document digitization services](/document-digitization-services)
 - [Onsite document scanning services](/onsite-document-scanning-services)
 - [Document digitization RFP checklist](/document-digitization-rfp-checklist)

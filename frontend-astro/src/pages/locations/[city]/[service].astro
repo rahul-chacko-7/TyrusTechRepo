@@ -1,7 +1,7 @@
 ---
 import DefaultLayout from '../../../layouts/DefaultLayout.astro';
 import LeadForm from '../../../components/LeadForm.astro';
-import { serviceLocationPages, serviceLocationTypes } from '../../../data/locationPages';
+import { serviceLocationPages, serviceLocationTypes, indexableServiceLocations, cityServiceHref } from '../../../data/locationPages';
 
 export const prerender = true;
 
@@ -28,14 +28,7 @@ const pageTitle = isDocumentScanningService
  * (still reachable for visitors, and excluded from sitemap.xml) until each gets
  * genuinely local proof: a local project, team or testimonial.
  */
-const indexableServiceLocations = new Set([
-  'bangalore/document-scanning-services',
-  'delhi-ncr/document-scanning-services',
-  'mumbai/document-scanning-services',
-  'chennai/onsite-document-scanning',
-  'chennai/pdf-scanning-services',
-  'chennai/bulk-document-scanning'
-]);
+
 const noindex = !indexableServiceLocations.has(`${location.slug}/${service.slug}`);
 const pageDescription = isDocumentScanningService
   ? `Document scanning services in ${searchCity} for offices, hospitals and banks: onsite or bulk scanning, OCR indexing and searchable PDFs. Free quote.`
@@ -229,8 +222,8 @@ const serviceSchema = {
       <h2 class="text-2xl font-semibold text-slate-900">Related {searchCity} services</h2>
       <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {otherServices.map((item) => (
-          <a href={`/locations/${location.slug}/${item.slug}`} class="rounded-2xl bg-white p-5 ring-1 ring-slate-200 transition hover:ring-emerald-300">
-            <h3 class="text-sm font-semibold text-slate-900">{item.titlePrefix} in {searchCity}</h3>
+          <a href={cityServiceHref(location.slug, item.slug)} class="rounded-2xl bg-white p-5 ring-1 ring-slate-200 transition hover:ring-emerald-300">
+            <h3 class="text-sm font-semibold text-slate-900">{indexableServiceLocations.has(`${location.slug}/${item.slug}`) ? `${item.titlePrefix} in ${searchCity}` : `${item.titlePrefix} (all India)`}</h3>
             <p class="mt-2 text-xs leading-6 text-slate-600">{item.primaryNeed}</p>
           </a>
         ))}
