@@ -18,7 +18,24 @@ seoDescription: "Scanning charges in India: ₹2/page under 10k pages, ₹1.60 f
 | 10,000 – 50,000 pages | ₹1.60 | 25,000 pages ≈ ₹40,000 | About 10 working days |
 | Over 50,000 pages | ₹1.20 | 1,00,000 pages ≈ ₹1,20,000 | About 15 working days |
 
-These are Tyrus base rates for loose A4 or legal-size paper, excluding GST. WhatsApp or [email corporate sales](mailto:corporatesales@tyrustech.com?subject=Document%20scanning%20requirement) for a written quote on your own records, or [send your page count](#quote) for a written quote.
+These are Tyrus base rates for loose A4 or legal-size paper, excluding GST. WhatsApp or [email corporate sales](mailto:corporatesales@tyrustech.com?subject=Document%20scanning%20requirement) with your page count for a written quote on your own records.
+
+## Scanning prices by service
+
+The same base rates apply across our services; what changes is the preparation, indexing and where the work happens. See each service for scope and process:
+
+| Service | Starts from | What usually adds cost |
+| --- | --- | --- |
+| [Bulk document scanning](/bulk-document-scanning-services) | ₹1.20/page above 50,000 pages | Box preparation, pickup and return |
+| [Onsite document scanning](/onsite-document-scanning-services) | Base rate + onsite setup | Team, scanners and supervisor at your premises |
+| [HR document scanning](/hr-document-scanning-services-india) | Base rate | Employee-wise indexing, HRMS import format |
+| [Medical records scanning](/medical-records-scanning-services) | Base rate | UHID/MRD indexing, onsite in hospital |
+| [Banking and KYC scanning](/banking-document-scanning-services) | Base rate | Account/loan-wise indexing, maker-checker |
+| [Legal document scanning](/legal-document-scanning-services) | Base rate | Bound case files, matter-wise indexing |
+| [OCR and indexing](/ocr-indexing-services) | Add-on per page or per field | Number of index fields, manual verification |
+| [Large format scanning](/large-format-document-scanning-services) | Per sheet | Sheet size A2–A0, colour |
+
+For a project across India, see [document scanning services in India](/document-scanning-services-india).
 
 ## What the base rate includes
 
