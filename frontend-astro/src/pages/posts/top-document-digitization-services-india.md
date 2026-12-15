@@ -5,8 +5,8 @@ date: 2026-07-19
 updated: 2026-11-12
 category: document digitization
 excerpt: A practical guide to comparing top document digitization services in India for scanning, OCR, indexing, security and DMS-ready output.
-seoTitle: "Top Document Digitization Companies in India (2026 Guide)"
-seoDescription: "Compare document digitization companies in India on security, onsite capability, OCR accuracy, turnaround and price per page, with a free vendor scorecard."
+seoTitle: "Document Digitization Companies in India: 2026 Comparison"
+seoDescription: "Compare Centillion, Datasoft, SoftCopy, Unisoft, ARC and Tyrus on security, onsite scanning, OCR, turnaround and price per page. Free checklist inside."
 ---
 
 Searching for the top document digitization services in India usually means your organization has a real paper problem: record rooms are full, retrieval is slow, audits take too much time, or multiple teams need access to the same files.

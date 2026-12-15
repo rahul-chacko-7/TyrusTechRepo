@@ -17,7 +17,11 @@ export function getStaticPaths() {
 const { location } = Astro.props;
 const searchCity = location.searchCity || location.city;
 const lowestRate = Math.min(...pricingTiers.map((t) => t.pricePerPage)).toFixed(2);
-const pageTitle = `Document Scanning & Digitization in ${searchCity} | Tyrus`;
+// Cities whose own document-scanning-services page is indexable keep the hub on a different title to avoid duplicates.
+const hasIndexableScanningPage = indexableServiceLocations.has(`${location.slug}/document-scanning-services`);
+const pageTitle = hasIndexableScanningPage
+  ? `Document Scanning & Digitization in ${searchCity} | Tyrus`
+  : `Document Scanning Services in ${searchCity} | Tyrus`;
 const pageDescription = `Document scanning and digitization in ${searchCity} from ₹${lowestRate} per page: onsite or bulk, OCR, indexing and DMS-ready output. Free quote.`;
 
 const faqItems = [

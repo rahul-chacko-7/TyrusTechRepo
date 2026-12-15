@@ -3,6 +3,48 @@ import DefaultLayout from './DefaultLayout.astro';
 import LeadForm from '../components/LeadForm.astro';
 
 const { frontmatter, url } = Astro.props;
+import { relatedGuides } from '../data/relatedGuides';
+
+// Topic-cluster links: service pages that cite this post, and the 3 most similar posts.
+const currentPath = (url ?? Astro.url.pathname).replace(/\/$/, '');
+const allPosts = Object.entries(import.meta.glob('../pages/posts/*.md', { eager: true })).map(([file, mod]: [string, any]) => ({
+  href: '/posts/' + file.split('/').pop()!.replace(/\.md$/, ''),
+  title: mod.frontmatter.title as string,
+  category: (mod.frontmatter.category ?? '') as string
+}));
+const words = (text: string) => new Set(text.toLowerCase().match(/[a-z]{4,}/g) ?? []);
+const stop = new Set(['document', 'documents', 'india', 'services', 'service', 'scanning', 'digitization', 'what', 'with', 'your', 'from', 'guide', 'how', 'right', 'must']);
+const mine = new Set([...words(`${frontmatter.title} ${frontmatter.category ?? ''}`)].filter((w) => !stop.has(w)));
+const relatedPosts = allPosts
+  .filter((post) => post.href !== currentPath)
+  .map((post) => ({ ...post, score: [...words(`${post.title} ${post.category}`)].filter((w) => mine.has(w)).length }))
+  .sort((a, b) => b.score - a.score || a.title.localeCompare(b.title))
+  .slice(0, 3);
+const serviceLabels: Record<string, string> = {
+  '/document-scanning-services-india': 'Document scanning services in India',
+  '/bulk-document-scanning-services': 'Bulk document scanning',
+  '/onsite-document-scanning-services': 'Onsite document scanning',
+  '/ocr-indexing-services': 'OCR and document indexing',
+  '/hr-document-scanning-services-india': 'HR document scanning',
+  '/medical-records-scanning-services': 'Medical records scanning',
+  '/legal-document-scanning-services': 'Legal document scanning',
+  '/banking-document-scanning-services': 'Banking document scanning',
+  '/government-record-digitization-services': 'Government record digitization',
+  '/document-archival-services-india': 'Document archival services',
+  '/document-management-system-india': 'DMS-ready scanning',
+  '/pdf-scanning-services-india': 'PDF scanning services',
+  '/large-format-document-scanning-services': 'Large format scanning',
+  '/ai-document-scanning-services-india': 'AI document scanning',
+  '/outsource-document-scanning-services-india': 'Outsourced document scanning',
+  '/invoice-scanning-services-india': 'Invoice scanning',
+  '/document-conversion-services-india': 'Document conversion services',
+  '/book-bound-fragile-document-scanning': 'Fragile and bound document scanning'
+};
+const citedBy = Object.entries(relatedGuides)
+  .filter(([, guides]) => guides.some(([, href]) => href === currentPath))
+  .map(([href]) => href)
+  .slice(0, 2);
+
 const pageTitle = frontmatter.seoTitle ?? frontmatter.title;
 const pageDescription = frontmatter.seoDescription ?? frontmatter.excerpt ?? '';
 const image = frontmatter.image ?? '/tyrus-og-image.webp';
@@ -98,9 +140,27 @@ const formatDate = (value) => new Date(value).toLocaleDateString('en-IN', { day:
 
   <section class="border-t border-slate-800 bg-slate-950">
     <div class="mx-auto max-w-3xl px-4 py-10">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300">Related guides</p>
+      <h2 class="mt-2 text-xl font-semibold text-slate-50">Read next</h2>
+      <ul class="mt-4 space-y-2 text-sm">
+        {relatedPosts.map((post) => (
+          <li><a href={post.href} class="font-semibold text-emerald-300 underline decoration-emerald-700 underline-offset-2 hover:text-emerald-200">{post.title}</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="border-t border-slate-800 bg-slate-950">
+    <div class="mx-auto max-w-3xl px-4 py-10">
       <p class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300">Continue planning</p>
       <h2 class="mt-2 text-xl font-semibold text-slate-50">Related document digitization services</h2>
       <div class="mt-5 grid gap-3 sm:grid-cols-2">
+        {citedBy.map((href) => (
+          <a href={href} class="rounded-2xl border border-emerald-700/60 bg-slate-900/70 p-4 transition hover:border-emerald-400">
+            <span class="text-sm font-semibold text-slate-50">{serviceLabels[href] ?? href}</span>
+            <span class="mt-1 block text-xs leading-5 text-slate-400">The service this guide supports: scope, process and pricing.</span>
+          </a>
+        ))}
         <a href="/document-digitization-services" class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 transition hover:border-emerald-400">
           <span class="text-sm font-semibold text-slate-50">Document digitization services in India</span>
           <span class="mt-1 block text-xs leading-5 text-slate-400">End-to-end scanning, OCR, indexing and digital archive conversion.</span>
