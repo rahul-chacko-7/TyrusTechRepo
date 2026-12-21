@@ -97,5 +97,5 @@ Decision‑makers are more comfortable approving digitization when they see a cl
 of only a per‑page rate.
 
 With a structured approach, estimating digitization costs becomes a transparent conversation instead of
-a guessing game. To get a written quote, WhatsApp +91 97420 65852 or email corporatesales@tyrustech.com with your page count and record type.
+a guessing game. To get a written quote, email corporatesales@tyrustech.com with your page count and record type.
 

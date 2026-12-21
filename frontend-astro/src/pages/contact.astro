@@ -1,10 +1,10 @@
 ---
 import DefaultLayout from '../layouts/DefaultLayout.astro';
 import LeadForm from '../components/LeadForm.astro';
-import { site, hasAddress, mailLink, whatsappLink } from '../data/site';
+import { site, hasAddress, mailLink } from '../data/site';
 
 const pageTitle = 'Contact Tyrus Technologies | Document Scanning Quote';
-const pageDescription = `Contact Tyrus Technologies for document scanning: WhatsApp +91 97420 65852 or email corporatesales@tyrustech.com with your page count and requirement.`;
+const pageDescription = `Contact Tyrus Technologies for document scanning: email corporatesales@tyrustech.com with your page count, record type, city and deadline.`;
 const contactSchema = {
   '@context': 'https://schema.org',
   '@type': 'ContactPage',
@@ -27,16 +27,12 @@ const contactSchema = {
 
   <section class="bg-slate-50">
     <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-[minmax(0,1.3fr),minmax(0,0.8fr)]">
-      <LeadForm formId="contact-form" heading="Send your requirement on WhatsApp or email" context="Contact page" />
+      <LeadForm formId="contact-form" heading="Email us your requirement" context="Contact page" />
 
       <div class="space-y-6">
         <div class="rounded-2xl bg-white p-6 ring-1 ring-slate-200">
           <h2 class="text-base font-semibold text-slate-900">Reach us directly</h2>
           <dl class="mt-4 space-y-4 text-sm text-slate-800">
-            <div>
-              <dt class="text-xs font-medium uppercase tracking-wide text-slate-500">WhatsApp</dt>
-              <dd><a href={whatsappLink} target="_blank" rel="noopener" class="text-lg font-semibold text-emerald-700">{site.whatsappDisplay}</a></dd>
-            </div>
             <div>
               <dt class="text-xs font-medium uppercase tracking-wide text-slate-500">Email</dt>
               <dd><a href={mailLink} class="text-lg font-semibold text-emerald-700">{site.email}</a></dd>

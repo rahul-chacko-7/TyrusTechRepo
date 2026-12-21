@@ -1,8 +1,8 @@
 ---
 /**
- * Contact block used on every page. Owner decision (15 Dec 2026): no web
- * forms or instant estimates — visitors send their requirement on WhatsApp
- * or by email to corporate sales only. Clicks are tracked as contact_click.
+ * Contact block used on every page. Owner decisions: no web forms or instant
+ * estimates (15 Dec 2026) and no phone or WhatsApp (21 Dec 2026). Visitors
+ * email their requirement to corporate sales. Clicks are tracked as contact_click.
  */
 import { site } from '../data/site';
 
@@ -17,14 +17,12 @@ interface Props {
 const {
   formId,
   heading = 'Send us your requirement',
-  subheading = 'WhatsApp or email your page count, record type, city and deadline. Our corporate sales team will reply with a written quote.',
+  subheading = 'Email your page count, record type, city and deadline. Our corporate sales team will reply with a written quote.',
   context = '',
   theme = 'light'
 } = Astro.props;
 
 const topic = context ? ` (${context})` : '';
-const waText = `Hello Tyrus, I have a document scanning requirement${topic}. Approx. pages: , Record type: , City: , Deadline: `;
-const waHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(waText)}`;
 const mailHref = `mailto:${site.email}?subject=${encodeURIComponent(`Document scanning requirement${topic}`)}&body=${encodeURIComponent('Approx. pages:\nRecord type:\nCity / location:\nOnsite or offsite:\nOCR / indexing needs:\nDeadline:\n')}`;
 
 const dark = theme === 'dark';
@@ -34,9 +32,7 @@ const wrap = dark
 const h = dark ? 'text-slate-50' : 'text-slate-900';
 const sub = dark ? 'text-slate-300' : 'text-slate-600';
 const list = dark ? 'text-slate-300' : 'text-slate-700';
-const mailBtn = dark
-  ? 'border border-emerald-300/60 text-emerald-100 hover:bg-emerald-900/40'
-  : 'border border-emerald-600 text-emerald-800 hover:bg-emerald-50';
+const mailBtn = 'bg-emerald-600 text-white shadow-md hover:bg-emerald-700';
 ---
 
 <div class={wrap} id={formId} data-contact-block={context}>
@@ -51,9 +47,6 @@ const mailBtn = dark
   </ul>
 
   <div class="mt-6 flex flex-wrap gap-3">
-    <a href={waHref} target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-emerald-700">
-      WhatsApp {site.whatsappDisplay}
-    </a>
     <a href={mailHref} class={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold ${mailBtn}`}>
       Email {site.email}
     </a>

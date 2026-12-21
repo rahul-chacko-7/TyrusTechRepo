@@ -1,7 +1,7 @@
 ---
 import DefaultLayout from '../layouts/DefaultLayout.astro';
 import TrustBar from '../components/TrustBar.astro';
-import { clients, whatsappLink, mailLink } from '../data/site';
+import { clients, mailLink } from '../data/site';
 import LeadForm from '../components/LeadForm.astro';
 import { locationPages } from '../data/locationPages';
 const pageTitle = 'Tyrus Technologies | Document Scanning & Digitization India';
@@ -9,7 +9,7 @@ const pageDescription = 'Bulk and onsite document scanning, OCR indexing and DMS
 const homeFaqs: [string, string][] = [
   ['What does paper-to-digital conversion mean?', 'We scan your paper files and convert them into digital files. These digital files are searchable and easier to store.'],
   ['Is my data safe?', 'Yes. We use controlled access, NDA-backed staff, and secure handling. We also keep logs for document movement and access.'],
-  ['How long does it take?', 'It depends on your page count, document condition and deadline. Share your requirement on WhatsApp or email and we confirm the timeline with a written quote.'],
+  ['How long does it take?', 'It depends on your page count, document condition and deadline. Email your requirement and we confirm the timeline with a written quote.'],
   ['Can we search our files after conversion?', 'Yes. We create searchable digital files with indexes.'],
   ['Can Tyrus scan documents onsite at our office?', 'Yes. Tyrus can deploy scanners, operators and supervisors at your location when records are confidential or cannot leave your premises.'],
   ['What output formats can we get after scanning?', 'Outputs can include searchable PDFs, PDF/A, TIFF or image files, metadata index sheets, structured folders and DMS-ready import packages.'],
@@ -143,16 +143,8 @@ const certificationBadges = [
 
       <div class="flex flex-wrap justify-center gap-3 md:justify-start">
         <a
-          href={whatsappLink}
-          target="_blank"
-          rel="noopener"
-          class="rounded-full bg-emerald-400 px-6 py-2 text-sm font-semibold text-emerald-950 shadow-lg shadow-emerald-900/40 transition hover:bg-white"
-        >
-          WhatsApp us
-        </a>
-        <a
           href={mailLink}
-          class="rounded-full border border-emerald-200/70 px-6 py-2 text-sm font-semibold text-emerald-50 hover:bg-emerald-700/60"
+          class="rounded-full bg-emerald-400 px-6 py-2 text-sm font-semibold text-emerald-950 shadow-lg shadow-emerald-900/40 transition hover:bg-white"
         >
           Email corporate sales
         </a>
@@ -595,7 +587,7 @@ const certificationBadges = [
     <LeadForm
       formId="home-contact"
       theme="dark"
-      heading="Send your requirement on WhatsApp or email"
+      heading="Email us your requirement"
       subheading="Every project is different, so we quote after understanding your records. Share the details below and our corporate sales team will reply with a written quote."
       context="Homepage"
     />
@@ -830,21 +822,13 @@ const certificationBadges = [
             Ready to convert your paper files?
           </h2>
           <p class="mt-2 text-sm text-slate-700">
-            WhatsApp or email your requirement. Our corporate sales team will guide you step-by-step.
+            Email your requirement. Our corporate sales team will guide you step-by-step.
           </p>
         </div>
         <div class="flex flex-wrap gap-3">
           <a
-            href={whatsappLink}
-            target="_blank"
-            rel="noopener"
-            class="rounded-full bg-emerald-600 px-6 py-2 text-sm font-semibold text-white shadow-md shadow-emerald-500/40 hover:bg-emerald-700"
-          >
-            WhatsApp us
-          </a>
-          <a
             href={mailLink}
-            class="rounded-full border border-emerald-300 px-6 py-2 text-sm font-semibold text-emerald-700 hover:bg-emerald-50"
+            class="rounded-full bg-emerald-600 px-6 py-2 text-sm font-semibold text-white shadow-md shadow-emerald-500/40 hover:bg-emerald-700"
           >
             Email corporate sales
           </a>

@@ -2,7 +2,7 @@
  * Single source of truth for business details used in the header, footer,
  * sticky contact bar, lead forms and structured data.
  *
- * Contact is by WhatsApp and email only (no public calling number).
+ * Contact is by email only (owner decision 21 Dec 2026: no phone or WhatsApp on the site).
  * Name and address must match Google Business Profile, Justdial,
  * IndiaMART and LinkedIn exactly. Fill in `address` with the registered
  * office in Bangalore: the footer address block and LocalBusiness schema
@@ -13,9 +13,6 @@ export const site = {
   shortName: 'Tyrus Technologies',
   url: 'https://www.tyrustech.com',
   email: 'corporatesales@tyrustech.com',
-  whatsapp: '919742065852',
-  whatsappDisplay: '+91 97420 65852',
-  whatsappMessage: 'Hi Tyrus, I need a quote for document scanning.',
   foundingYear: '2009',
   openingHours: 'Mo-Sa 09:30-18:30',
   openingHoursDisplay: 'Mon–Sat, 9:30 am – 6:30 pm',
@@ -33,7 +30,6 @@ export const site = {
 
 export const hasAddress = Boolean(site.address.streetAddress && site.address.addressLocality);
 
-export const whatsappLink = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.whatsappMessage)}`;
 export const mailLink = `mailto:${site.email}?subject=${encodeURIComponent('Document scanning quote request')}`;
 
 /** Indicative per-page pricing, shared by the price tables. */
