@@ -119,3 +119,9 @@ Yes. Tyrus works under NDA-backed staff, controlled access and batch logs, and c
 ## Plan a DPDP-ready scanning project
 
 Tyrus scans HR, hospital, banking, legal and government records with controlled access, logs and onsite options. Tell us your record types and volume and we will send a written quote with the security controls listed. You can also see [scanning charges per page](/posts/document-digitization-services-price-cost-india).
+
+## Sources
+
+- [The Digital Personal Data Protection Act, 2023 — official text (India Code)](https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf)
+- [Digital Personal Data Protection Rules, 2025 — Government explainer (PIB)](https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf)
+- [Companies Act, 2013, section 128 — books of account (Income Tax Department)](https://www.incometaxindia.gov.in/w/section-128-81)

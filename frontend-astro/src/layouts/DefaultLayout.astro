@@ -20,7 +20,31 @@ const siteUrl = configuredSiteUrl.replace('https://tyrustech.com', 'https://www.
 const canonicalUrl = new URL(canonical || Astro.url.pathname, siteUrl).toString();
 const imageUrl = image.startsWith('http') ? image : new URL(image, siteUrl).toString();
 // FAQPage is published only where the same questions are visible on the page.
-const publishedSchemas = schemas;
+// Every page without its own BreadcrumbList gets one derived from its URL path.
+const sectionNames: Record<string, [string, string]> = {
+  posts: ['Blog', '/blog'],
+  'case-studies': ['Case studies', '/case-studies'],
+  locations: ['Locations', '/locations'],
+  industries: ['Industries', '/industries'],
+  services: ['Services', '/services']
+};
+const pathParts = Astro.url.pathname.replace(/\/$/, '').split('/').filter(Boolean);
+const crumbs: [string, string][] = [['Home', '/']];
+if (pathParts.length > 1 && sectionNames[pathParts[0]]) crumbs.push(sectionNames[pathParts[0]]);
+if (pathParts.length > 0) crumbs.push([title.split(' | ')[0].split(': ')[0], Astro.url.pathname.replace(/\/$/, '')]);
+const hasBreadcrumb = schemas.some((schema) => schema?.['@type'] === 'BreadcrumbList');
+const publishedSchemas = hasBreadcrumb || noindex || pathParts.length === 0
+  ? schemas
+  : [...schemas, {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: crumbs.map(([name, path], index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name,
+        item: new URL(path, siteUrl).toString()
+      }))
+    }];
 const jsonLdSchemas = [
   {
     '@context': 'https://schema.org',
@@ -221,14 +245,14 @@ const gaMeasurementId = String(import.meta.env.PUBLIC_GA_MEASUREMENT_ID || 'G-ZM
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9 6 9-6M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg>
         Email
       </a>
-      <a href="/contact" class="flex flex-col items-center gap-0.5 bg-emerald-600 py-2.5 text-white">
+      <a href="/contact" class="flex flex-col items-center gap-0.5 bg-emerald-700 py-2.5 text-white">
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6M7 3h7l5 5v11a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2z"/></svg>
         Contact
       </a>
     </div>
 
     <!-- Desktop floating email button -->
-    <a href={mailLink} aria-label="Email Tyrus corporate sales" class="fixed bottom-6 right-6 z-40 hidden items-center gap-2 rounded-full bg-emerald-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-900/30 transition hover:bg-emerald-700 md:inline-flex">
+    <a href={mailLink} aria-label="Email Tyrus corporate sales" class="fixed bottom-6 right-6 z-40 hidden items-center gap-2 rounded-full bg-emerald-700 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-900/30 transition hover:bg-emerald-800 md:inline-flex">
       <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9 6 9-6M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg>
       Email for a quote
     </a>
