@@ -114,6 +114,13 @@ function wireClickTracking() {
       else if (href.startsWith('mailto:')) method = 'email';
       if (method) {
         gaEvent('contact_click', { method, link_location: linkLocation(link) });
+        // Mirror the lead signal in Microsoft Clarity (smart event + filterable tags).
+        const clarity = (window as unknown as { clarity?: (...args: unknown[]) => void }).clarity;
+        if (typeof clarity === 'function') {
+          clarity('set', 'lead_location', linkLocation(link));
+          clarity('event', method === 'email' ? 'email_click' : 'contact_click');
+          clarity('upgrade', 'lead_click');
+        }
         return;
       }
       if (href.includes('#cost-calculator') || link.hasAttribute('data-track-cta')) {
