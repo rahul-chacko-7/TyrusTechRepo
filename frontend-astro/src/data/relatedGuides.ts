@@ -44,13 +44,13 @@ export const relatedGuides: Record<string, Guide[]> = {
   '/legal-document-scanning-services': [g.legalMedical, g.dpdp, g.quality],
   '/banking-document-scanning-services': [g.banks, g.dpdp, g.dataEntry],
   '/government-record-digitization-services': [g.govChecklist, g.recordRoom, g.largeFormat],
-  '/document-archival-services-india': [g.archival, g.scanOrStore, g.pdfOutput, g.education],
+  '/document-archival-services-india': [g.archival, g.scanOrStore, g.pdfOutput, g.benefits, g.education],
   '/document-management-system-india': [g.dms, g.pdfOutput, g.archival, g.transformation],
   '/pdf-scanning-services-india': [g.pdfOutput, g.ocrCompare, g.smallJobs],
   '/large-format-document-scanning-services': [g.largeFormat, g.govChecklist, g.cost, g.manufacturing],
   '/ai-document-scanning-services-india': [g.aiOcr, g.ocrCompare, g.dataEntry],
-  '/outsource-document-scanning-services-india': [g.outsource, g.estimate, g.quality],
-  '/invoice-scanning-services-india': [g.dataEntry, g.ocrCompare, g.dms],
+  '/outsource-document-scanning-services-india': [g.outsource, g.estimate, g.quality, g.smallJobs],
+  '/invoice-scanning-services-india': [g.dataEntry, g.aiOcr, g.ocrCompare, g.dms],
   '/document-conversion-services-india': [g.pdfOutput, g.online, g.smallJobs],
   '/book-bound-fragile-document-scanning': [g.archival, g.quality, g.cost]
 };
