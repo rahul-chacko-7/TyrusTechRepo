@@ -24,7 +24,9 @@ export const site = {
     addressCountry: 'IN'
   },
   sameAs: [
-    'https://www.facebook.com/Tyrustech'
+    'https://www.facebook.com/Tyrustech',
+    'https://www.linkedin.com/company/tyrus-technologies-pvt-ltd/',
+    'https://maps.google.com/?cid=5225619451400884208'
   ]
 } as const;
 
