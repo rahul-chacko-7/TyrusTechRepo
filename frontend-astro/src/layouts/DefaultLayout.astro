@@ -55,11 +55,13 @@ const jsonLdSchemas = [
     alternateName: site.shortName,
     url: siteUrl,
     logo: new URL('/tyrus-logo.png', siteUrl).toString(),
-    description: `${site.shortName} provides bulk and onsite document scanning, OCR indexing and digitization services across India from its head office in Bengaluru, since ${site.foundingYear}.`,
+    description: `${site.shortName} provides bulk and onsite document scanning, OCR indexing and digitization services across India from its head office in Kottayam, Kerala, since ${site.foundingYear}.`,
     email: site.email,
     address: {
       '@type': 'PostalAddress',
+      streetAddress: site.address.streetAddress,
       addressLocality: site.address.addressLocality,
+      postalCode: site.address.postalCode,
       addressRegion: site.address.addressRegion,
       addressCountry: site.address.addressCountry
     },

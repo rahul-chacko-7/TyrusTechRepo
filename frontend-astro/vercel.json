@@ -40,6 +40,7 @@
     }
   ],
   "redirects": [
+    { "source": "/posts/document-scanning-services-bangalore-guide", "destination": "/locations/bangalore", "permanent": true },
     {
       "source": "/document-scanning-services-2",
       "destination": "/document-scanning-services-india",

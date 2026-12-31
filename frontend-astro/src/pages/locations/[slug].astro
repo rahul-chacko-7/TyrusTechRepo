@@ -3,7 +3,8 @@ import DefaultLayout from '../../layouts/DefaultLayout.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import TrustBar from '../../components/TrustBar.astro';
 import { pricingTiers } from '../../data/site';
-import { locationPages, locationServices, serviceLocationTypes, indexableServiceLocations, cityServiceHref } from '../../data/locationPages';
+import { locationPages, serviceLocationTypes, indexableServiceLocations, cityServiceHref } from '../../data/locationPages';
+import { cityContent } from '../../data/cityContent';
 
 export const prerender = true;
 
@@ -19,35 +20,18 @@ const searchCity = location.searchCity || location.city;
 const lowestRate = Math.min(...pricingTiers.map((t) => t.pricePerPage)).toFixed(2);
 // Cities whose own document-scanning-services page is indexable keep the hub on a different title to avoid duplicates.
 const hasIndexableScanningPage = indexableServiceLocations.has(`${location.slug}/document-scanning-services`);
+const copy = cityContent[location.slug];
+// City-first titles: city pages own "<service> in <city>", national pages own the head terms.
 const pageTitle = hasIndexableScanningPage
-  ? `Document Scanning & Digitization in ${searchCity} | Tyrus`
-  : `Document Scanning Services in ${searchCity} | Tyrus`;
-const pageDescription = `Document scanning and digitization in ${searchCity} from ₹${lowestRate} per page: onsite or bulk, OCR, indexing and DMS-ready output. Email us.`;
+  ? `${searchCity} Document Scanning & Digitization | Tyrus`
+  : `${searchCity} Document Scanning Services | Tyrus`;
+const pageDescription = `${searchCity} document scanning and digitization from ₹${lowestRate} per page: onsite or bulk, OCR, indexing and DMS-ready output. Email us.`;
 
-const faqItems = [
+const faqItems: [string, string][] = [
+  ...copy.faqs,
   [
-    `Do you provide document scanning services in ${searchCity}?`,
-    `Yes. Tyrus provides document scanning in ${searchCity}, including document digitization, bulk scanning, onsite scanning and OCR indexing for organizations in ${location.city} and nearby business areas.`
-  ],
-  [
-    `Can scanning be done onsite in ${searchCity}?`,
-    `Yes. Onsite document scanning can be planned in ${searchCity} when files are confidential, active, restricted or difficult to move from your premises.`
-  ],
-  [
-    `What is the document scanning price in ${searchCity}?`,
-    'Document scanning price depends on page volume, paper condition, color or black-and-white scanning, OCR, indexing fields, onsite setup, output format and timeline. Share sample volumes to get a practical quote.'
-  ],
-  [
-    `Do you support bulk document scanning near me in ${searchCity}?`,
-    `Yes. Tyrus supports bulk document scanning near ${searchCity} business locations, including record rooms, branch archives, hospital files, KYC backlogs, finance records and government archives.`
-  ],
-  [
-    `What files can Tyrus digitize in ${location.city}?`,
-    'Tyrus can digitize office files, medical records, KYC files, loan files, invoices, HR records, contracts, registers, government archives and legacy record-room documents.'
-  ],
-  [
-    `Can scanned files be searchable?`,
-    'Yes. Output can include searchable PDF, PDF/A, OCR text, metadata sheets, folder structures and DMS-ready archive files.'
+    `What does document scanning cost in ${searchCity}?`,
+    `Indicative rates start at ₹${lowestRate} per page for large volumes. The final rate depends on page volume, paper condition, OCR, indexing fields, onsite setup and timeline, and is confirmed in writing after a sample.`
   ]
 ];
 
@@ -64,7 +48,6 @@ const faqSchema = {
   }))
 };
 ---
-
 <DefaultLayout
   title={pageTitle}
   description={pageDescription}
@@ -74,15 +57,17 @@ const faqSchema = {
     <div class="mx-auto grid max-w-6xl gap-8 px-4 py-16 md:grid-cols-[1.2fr,0.8fr] md:items-center md:py-20">
       <div>
         <p class="inline-flex rounded-full border border-emerald-300/40 bg-emerald-800/70 px-3 py-1 text-xs font-semibold text-emerald-100">
-          {searchCity} document scanning
+          {location.city}, {location.region}
         </p>
         <h1 class="mt-5 text-3xl font-semibold tracking-tight text-white sm:text-4xl md:text-5xl">
-          Document scanning in {searchCity}
+          {searchCity} document scanning and digitization
         </h1>
         <p class="mt-5 max-w-3xl text-sm leading-7 text-emerald-50/90 sm:text-base">
-          {location.intro} If your team is comparing document scanning in {searchCity}, Tyrus can plan <a href="/bulk-document-scanning-services" class="font-semibold text-emerald-800 underline decoration-emerald-300 underline-offset-2 hover:text-emerald-900">bulk scanning</a>, onsite scanning, searchable PDF, OCR indexing, metadata capture and secure digital handover.
+          {location.intro}
         </p>
-        
+        <p class="mt-3 max-w-3xl text-sm leading-7 text-emerald-50/90">
+          For India-wide scope and pricing, see our <a href="/document-scanning-services-india" class="font-semibold text-white underline decoration-emerald-300 underline-offset-2">document scanning services</a> and <a href="/document-digitization-services" class="font-semibold text-white underline decoration-emerald-300 underline-offset-2">document digitization services</a>.
+        </p>
         <div class="mt-6 flex flex-wrap gap-3">
           <a href="mailto:corporatesales@tyrustech.com?subject=Document%20scanning%20requirement" class="rounded-full border border-emerald-200/70 px-6 py-2 text-sm font-semibold text-emerald-50 hover:bg-emerald-700/70">
             Email us
@@ -90,7 +75,7 @@ const faqSchema = {
         </div>
       </div>
       <div class="rounded-3xl border border-emerald-200/30 bg-emerald-950/55 p-5 shadow-2xl shadow-emerald-950/50">
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-200">Coverage</p>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-200">Areas covered</p>
         <p class="mt-4 text-sm leading-7 text-emerald-50">{location.nearby}</p>
       </div>
     </div>
@@ -99,32 +84,17 @@ const faqSchema = {
   <TrustBar />
 
   <section class="border-b border-slate-200 bg-white">
-    <div class="mx-auto grid max-w-6xl gap-8 px-4 py-14 md:grid-cols-[1fr,1fr]">
+    <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 lg:grid-cols-[1.2fr,0.8fr]">
       <div>
-        <h2 class="text-2xl font-semibold text-slate-900">Services available in {searchCity}</h2>
-        <div class="mt-6 grid gap-3 sm:grid-cols-2">
-          {locationServices.map((service) => (
-            <div class="rounded-2xl bg-slate-50 p-4 text-sm font-semibold text-slate-900 ring-1 ring-slate-200">
-              {service} in {searchCity}
-            </div>
-          ))}
-        </div>
+        <h2 class="text-2xl font-semibold text-slate-900">What is different about {searchCity} records</h2>
+        <p class="mt-4 text-sm leading-7 text-slate-700">{copy.overview}</p>
+        <p class="mt-4 text-sm leading-7 text-slate-700">{location.localFocus}</p>
       </div>
       <div class="rounded-3xl bg-slate-50 p-6 ring-1 ring-slate-200">
-        <h2 class="text-xl font-semibold text-slate-900">Typical outputs</h2>
-        <ul class="mt-5 space-y-3 text-sm leading-6 text-slate-800">
-          {[
-            'Searchable PDF, PDF/A, TIFF, JPEG or PNG files',
-            'OCR text extraction and metadata capture',
-            'Excel or CSV index sheets for retrieval',
-            'DMS, EMR, ERP or cloud-ready folder structures',
-            'Batch reports, exception logs and secure handover',
-            'Invoice, book, bound-register, fragile-document and large-format scanning support'
-          ].map((item) => (
-            <li class="flex gap-3">
-              <span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-sky-500"></span>
-              <span>{item}</span>
-            </li>
+        <h2 class="text-lg font-semibold text-slate-900">Records we are most often asked to scan in {searchCity}</h2>
+        <ul class="mt-4 space-y-2 text-sm leading-7 text-slate-800">
+          {location.localRecords.map((item) => (
+            <li class="flex gap-3"><span class="mt-3 h-1.5 w-1.5 flex-none rounded-full bg-emerald-500"></span><span>{item}</span></li>
           ))}
         </ul>
       </div>
@@ -132,64 +102,45 @@ const faqSchema = {
   </section>
 
   <section class="border-b border-slate-200 bg-slate-50">
-    <div class="mx-auto max-w-6xl px-4 py-14">
-      <div class="max-w-3xl">
-        <h2 class="text-2xl font-semibold text-slate-900">Scanning services available in {searchCity}</h2>
-        <p class="mt-3 text-sm leading-7 text-slate-700">
-          Every service below is available to organisations in {searchCity}, offsite at our facility or onsite at your office.
-        </p>
+    <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 lg:grid-cols-2">
+      <div>
+        <h2 class="text-2xl font-semibold text-slate-900">When {searchCity} teams usually start a scanning project</h2>
+        <ul class="mt-4 space-y-2 text-sm leading-7 text-slate-700">
+          {copy.triggers.map((item) => (
+            <li class="flex gap-3"><span class="mt-3 h-1.5 w-1.5 flex-none rounded-full bg-sky-500"></span><span>{item}</span></li>
+          ))}
+        </ul>
       </div>
+      <div>
+        <h2 class="text-2xl font-semibold text-slate-900">How we plan a {searchCity} project</h2>
+        <ol class="mt-4 space-y-3 text-sm leading-7 text-slate-700">
+          {copy.planning.map((item, index) => (
+            <li class="flex gap-3"><span class="flex h-6 w-6 flex-none items-center justify-center rounded-full bg-emerald-700 text-xs font-semibold text-white">{index + 1}</span><span>{item}</span></li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-slate-200 bg-white">
+    <div class="mx-auto max-w-6xl px-4 py-14">
+      <h2 class="text-2xl font-semibold text-slate-900">Services for {searchCity} organisations</h2>
       <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {serviceLocationTypes.map((service) => (
-          <a href={cityServiceHref(location.slug, service.slug)} class="rounded-2xl bg-white p-5 ring-1 ring-slate-200 transition hover:ring-emerald-300">
-            <h3 class="text-sm font-semibold text-slate-900">{indexableServiceLocations.has(`${location.slug}/${service.slug}`) ? `${service.titlePrefix} in ${searchCity}` : `${service.titlePrefix} (all India, incl. ${searchCity})`}</h3>
-            <p class="mt-2 text-xs leading-6 text-slate-600">{service.primaryNeed}</p>
+          <a href={cityServiceHref(location.slug, service.slug)} class="rounded-2xl bg-white p-4 ring-1 ring-slate-200 transition hover:ring-emerald-300">
+            <h3 class="text-sm font-semibold text-slate-900">{indexableServiceLocations.has(`${location.slug}/${service.slug}`) ? `${service.titlePrefix} in ${searchCity}` : service.titlePrefix}</h3>
           </a>
         ))}
       </div>
-    </div>
-  </section>
-
-  <section class="border-b border-slate-200 bg-white">
-    <div class="mx-auto max-w-6xl px-4 py-14">
-      <h2 class="text-2xl font-semibold text-slate-900">Industries and records covered in {searchCity}</h2>
-      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {location.industries.map((item) => (
-          <div class="rounded-2xl bg-white p-5 text-sm font-semibold text-slate-900 ring-1 ring-slate-200">{item}</div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="border-b border-slate-200 bg-white">
-    <div class="mx-auto grid max-w-6xl gap-6 px-4 py-14 lg:grid-cols-3">
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700">Project models</p>
-        <h2 class="mt-2 text-xl font-semibold text-slate-900">Onsite and offsite scanning</h2>
-        <p class="mt-4 text-sm leading-7 text-slate-700">
-          Choose onsite document scanning in {searchCity} when records must remain in your office, hospital, branch or archive room. Offsite scanning can be planned when logistics, timeline and security rules allow controlled movement.
-        </p>
-      </div>
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sky-700">Search and retrieval</p>
-        <h2 class="mt-2 text-xl font-semibold text-slate-900">OCR and indexing</h2>
-        <p class="mt-4 text-sm leading-7 text-slate-700">
-          Tyrus can create searchable PDFs, metadata indexes, file naming rules, branch-wise folders, patient-wise archives, customer-wise KYC records and DMS-ready output.
-        </p>
-      </div>
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-600">Cost planning</p>
-        <h2 class="mt-2 text-xl font-semibold text-slate-900">What affects price</h2>
-        <p class="mt-4 text-sm leading-7 text-slate-700">
-          <a href="/posts/document-digitization-services-price-cost-india" class="font-semibold text-emerald-800 underline decoration-emerald-300 underline-offset-2 hover:text-emerald-900">Document scanning cost in {searchCity}</a> depends on page volume, document condition, color or black-and-white scanning, onsite setup, indexing fields, OCR requirements, output format, timeline and number of sites.
-        </p>
-      </div>
+      <p class="mt-6 text-sm leading-7 text-slate-700">
+        Sectors we work with in {searchCity}: {location.industries.join(', ')}. <a href="/posts/document-digitization-services-price-cost-india" class="font-semibold text-emerald-800 underline decoration-emerald-300 underline-offset-2 hover:text-emerald-900">See per-page scanning charges</a> for what affects the price.
+      </p>
     </div>
   </section>
 
   <section class="border-b border-slate-200 bg-slate-50">
     <div class="mx-auto max-w-6xl px-4 py-14">
-      <h2 class="text-2xl font-semibold text-slate-900">Frequently asked questions</h2>
+      <h2 class="text-2xl font-semibold text-slate-900">{searchCity} scanning questions</h2>
       <div class="mt-6 space-y-4">
         {faqItems.map(([question, answer]) => (
           <details class="rounded-2xl bg-white p-5 ring-1 ring-slate-200">
@@ -204,24 +155,18 @@ const faqSchema = {
   <section class="bg-gradient-to-b from-white to-emerald-50" id="quote">
     <div class="mx-auto grid max-w-6xl gap-8 px-4 py-14 lg:grid-cols-[0.9fr,1.1fr] lg:items-start">
       <div>
-        <h2 class="text-2xl font-semibold text-slate-900">Get a document scanning quote in {searchCity}</h2>
+        <h2 class="text-2xl font-semibold text-slate-900">Send your {searchCity} requirement</h2>
         <p class="mt-3 text-sm leading-7 text-slate-700">
-          Share page volume, document type, location, timeline and output requirements. Tyrus will suggest the right scanning model, onsite or offsite, with OCR and indexing scope and a written per-page price.
+          Share page volume, document type, location, timeline and output requirements. Tyrus will suggest onsite or offsite scanning, the OCR and indexing scope, and a written per-page price.
         </p>
         <p class="mt-5 text-sm leading-7 text-slate-700">
-          Tyrus also runs scanning projects in{' '}
+          Other cities:{' '}
           {locationPages.filter((other) => other.slug !== location.slug).map((other, index, others) => (
             <>
-              <a href={`/locations/${other.slug}`} class="font-semibold text-emerald-800 underline decoration-emerald-300 underline-offset-2 hover:text-emerald-900">{other.city}</a>{index < others.length - 2 ? ', ' : index === others.length - 2 ? ' and ' : '.'}
+              <a href={`/locations/${other.slug}`} class="font-semibold text-emerald-800 underline decoration-emerald-300 underline-offset-2 hover:text-emerald-900">{other.city}</a>{index < others.length - 1 ? ', ' : '.'}
             </>
           ))}
         </p>
-        {location.slug === 'bangalore' && (
-          <p class="mt-3 text-sm leading-7 text-slate-700">
-            Planning a project in Bengaluru? Read our <a href="/posts/document-scanning-services-bangalore-guide" class="font-semibold text-emerald-800 underline decoration-emerald-300 underline-offset-2 hover:text-emerald-900">guide to document scanning services in Bangalore</a>.
-          </p>
-        )}
-        <a href="/locations" class="mt-3 inline-block text-sm font-semibold text-emerald-700 underline">View all cities we serve</a>
       </div>
       <LeadForm formId={`lead-city-${location.slug}`} heading={`Send your ${searchCity} requirement`} context={`City page: ${searchCity}`} />
     </div>

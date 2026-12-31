@@ -1,10 +1,10 @@
 ---
 layout: ../../layouts/BlogPostLayout.astro
-title: "Document archival services in India: how to digitize old archives"
+title: "How to digitize old archives: a planning guide for Indian organisations"
 date: 2026-07-27
 category: archive digitization
 excerpt: A guide to document archival services, archive digitization, box-to-file references, OCR indexing, PDF/A and searchable digital archives.
-seoTitle: "Document Archival Services in India: Digitization Guide"
+seoTitle: "How to Digitize Old Archives: Planning Guide (India)"
 seoDescription: Learn how document archival services in India convert old archives, cartons, registers and record rooms into searchable digital archives with OCR and metadata.
 ---
 

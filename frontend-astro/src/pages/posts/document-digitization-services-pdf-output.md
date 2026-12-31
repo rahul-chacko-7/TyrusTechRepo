@@ -1,10 +1,10 @@
 ---
 layout: ../../layouts/BlogPostLayout.astro
-title: "Document digitization services in India for PDF, searchable PDF and PDF/A output"
+title: "Searchable PDF, PDF/A or image PDF: which output to ask your scanning vendor for"
 date: 2026-07-19
 category: PDF digitization
 excerpt: Learn the difference between scanned PDF, searchable PDF and PDF/A output for document digitization projects in India.
-seoTitle: Document Digitization Services in India PDF Output Guide
+seoTitle: "Searchable PDF vs PDF/A: Which Scan Output to Choose"
 seoDescription: Understand PDF, searchable PDF, PDF/A, OCR and metadata output options for document digitization services in India.
 ---
 

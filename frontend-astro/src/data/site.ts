@@ -5,7 +5,7 @@
  * Contact is by email only (owner decision 21 Dec 2026: no phone or WhatsApp on the site).
  * Name and address must match Google Business Profile, Justdial,
  * IndiaMART and LinkedIn exactly. Fill in `address` with the registered
- * office in Bangalore: the footer address block and LocalBusiness schema
+ * office (owner decision 31 Dec 2026: Kottayam address, same as Google Business Profile): the footer address block and LocalBusiness schema
  * switch on automatically once `streetAddress` (and `postalCode`) are set.
  */
 export const site = {
@@ -17,10 +17,10 @@ export const site = {
   openingHours: 'Mo-Sa 09:30-18:30',
   openingHoursDisplay: 'Mon–Sat, 9:30 am – 6:30 pm',
   address: {
-    streetAddress: '',
-    addressLocality: 'Bengaluru',
-    addressRegion: 'Karnataka',
-    postalCode: '',
+    streetAddress: 'ERA, 28, Erayilkadavu Road, Eerayil Kadavu',
+    addressLocality: 'Kottayam',
+    addressRegion: 'Kerala',
+    postalCode: '686001',
     addressCountry: 'IN'
   },
   sameAs: [

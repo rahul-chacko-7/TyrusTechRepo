@@ -1,10 +1,10 @@
 ---
 layout: ../../layouts/BlogPostLayout.astro
-title: "AI OCR and intelligent document processing for Indian businesses"
+title: "AI OCR and intelligent document processing: where it works and where it needs review"
 date: 2026-07-27
 category: AI OCR
 excerpt: A practical guide to AI document scanning, intelligent document processing, OCR data extraction and exception review for paper-heavy teams.
-seoTitle: "AI OCR & Intelligent Document Processing in India"
+seoTitle: "AI OCR & IDP: Where It Works, Where It Needs Review"
 seoDescription: How AI OCR, intelligent document processing and manual validation help Indian organisations turn paper records into searchable data.
 ---
 

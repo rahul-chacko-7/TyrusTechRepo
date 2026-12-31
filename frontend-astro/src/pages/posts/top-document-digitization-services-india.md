@@ -66,7 +66,7 @@ These summaries come from each company's own published pages, so you can check t
 
 ## Where Tyrus Technologies fits
 
-Tyrus Technologies has run paper-to-digital projects since 2009 from its head office in Bengaluru. Featured projects include 4.5 million pages of hospital medical records, 1.2 million pages of banking KYC and loan files, and 800,000 pages of government land records. Clients include Airtel, Bosch, Infosys, CMC Vellore, Cochin Shipyard and the Indian Navy.
+Tyrus Technologies has run paper-to-digital projects since 2009 from its head office in Kottayam, Kerala. Featured projects include 4.5 million pages of hospital medical records, 1.2 million pages of banking KYC and loan files, and 800,000 pages of government land records. Clients include Airtel, Bosch, Infosys, CMC Vellore, Cochin Shipyard and the Indian Navy.
 
 - [Document digitization services in India](/document-digitization-services): end-to-end scanning, OCR, indexing and DMS handover
 - [Document scanning services in India](/document-scanning-services-india): onsite and offsite scanning with price tiers

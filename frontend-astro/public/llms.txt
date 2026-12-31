@@ -2,6 +2,16 @@
 
 > Tyrus Technologies Pvt Ltd provides India-wide document scanning, document digitization, OCR indexing, metadata capture, and secure digital archive services for organizations with paper-heavy records.
 
+## Company facts
+
+- Legal name: Tyrus Technologies Pvt Ltd (CIN U72200KA2009PTC051644), founded 2009
+- Head office: ERA, 28, Erayilkadavu Road, Eerayil Kadavu, Kottayam, Kerala 686001, India
+- Serves: all of India, onsite or offsite (Bengaluru, Mumbai, Delhi NCR, Chennai, Hyderabad, Pune, Kochi, Coimbatore and other cities)
+- Certifications: ISO 27001
+- Track record: 6.5 billion+ pages digitized since 2009
+- Indicative price: ₹1.20–₹2 per page depending on volume and scope
+- Contact: corporatesales@tyrustech.com (email only)
+
 ## Primary services
 
 - [Document digitization services](https://www.tyrustech.com/document-digitization-services): paper-to-digital conversion, OCR, indexing, quality checks, and archive handover.

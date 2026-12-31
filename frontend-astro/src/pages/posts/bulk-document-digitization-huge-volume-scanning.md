@@ -1,10 +1,10 @@
 ---
 layout: ../../layouts/BlogPostLayout.astro
-title: "Bulk document digitization for huge volume scanning projects"
+title: "How to plan a huge-volume scanning project (lakhs of pages)"
 date: 2026-07-21
 category: bulk document scanning
 excerpt: A guide for large document digitization projects involving huge page volumes, record rooms, branch archives, cartons, OCR indexing and DMS-ready output.
-seoTitle: Bulk Document Digitization | Huge Volume Document Scanning
+seoTitle: "How to Plan a Huge-Volume Scanning Project | Guide"
 seoDescription: Bulk document digitization and huge volume document scanning for enterprises, banks, hospitals, government archives, record rooms, OCR indexing and DMS-ready output.
 ---
 

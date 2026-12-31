@@ -1,10 +1,10 @@
 ---
 layout: ../../layouts/BlogPostLayout.astro
-title: "When should you outsource document scanning in India?"
+title: "When should you outsource document scanning? A checklist for Indian businesses"
 date: 2026-07-27
 category: scanning outsourcing
 excerpt: A guide for deciding when to outsource document scanning, bulk archive conversion, onsite scanning, OCR indexing and digital handover.
-seoTitle: Outsource Document Scanning Services India | Practical Guide
+seoTitle: "When to Outsource Document Scanning: India Checklist"
 seoDescription: Learn when to outsource document scanning in India, what affects cost, and how to plan onsite, offsite, bulk scanning, OCR indexing and secure handover.
 ---
 

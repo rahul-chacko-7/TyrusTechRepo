@@ -1,10 +1,10 @@
 ---
 layout: ../../layouts/BlogPostLayout.astro
-title: "Online document digitization services in India: what online really means"
+title: "What online document digitization really means in India"
 date: 2026-07-19
 category: online digitization
 excerpt: Understand online document digitization services in India, including digital upload, onsite scanning, OCR, indexing and secure archive delivery.
-seoTitle: Online Document Digitization Services in India | Tyrus Guide
+seoTitle: "What Online Document Digitization Really Means (India)"
 seoDescription: Learn how online document digitization services in India work, when physical scanning is still needed, and how OCR indexing creates searchable digital records.
 ---
 
